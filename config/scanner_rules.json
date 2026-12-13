@@ -1,0 +1,60 @@
+
+{
+  "rules": [
+    {
+      "id": "R001",
+      "name": "Pickle-Capable Serialization Detected",
+      "description": "The repository contains files using formats that may involve pickle-based serialization.",
+      "severity": "medium",
+      "points": 20,
+      "field": "pickle_capable_file_count",
+      "operator": "greater_than",
+      "value": 0,
+      "recommendation": "Inspect the source and provenance of these files. Do not deserialize untrusted artifacts."
+    },
+    {
+      "id": "R002",
+      "name": "Safetensors Format Detected",
+      "description": "The repository contains one or more Safetensors files.",
+      "severity": "info",
+      "points": 0,
+      "field": "safetensors_file_count",
+      "operator": "greater_than",
+      "value": 0,
+      "recommendation": "Prefer Safetensors where appropriate, but do not treat its presence as proof that the repository is safe."
+    },
+    {
+      "id": "R003",
+      "name": "README Missing",
+      "description": "No README documentation file was found in the repository file listing.",
+      "severity": "low",
+      "points": 5,
+      "field": "has_readme",
+      "operator": "equals",
+      "value": false,
+      "recommendation": "Review the repository manually for documentation, model provenance and usage instructions."
+    },
+    {
+      "id": "R004",
+      "name": "Script Files Detected",
+      "description": "The repository contains script files such as Python or shell scripts.",
+      "severity": "low",
+      "points": 5,
+      "field": "script_file_count",
+      "operator": "greater_than",
+      "value": 0,
+      "recommendation": "Review scripts before running them. The scanner does not execute repository code."
+    },
+    {
+      "id": "R005",
+      "name": "Security Status Unavailable",
+      "description": "The Hub did not provide security status information for this repository.",
+      "severity": "info",
+      "points": 0,
+      "field": "security_status.available",
+      "operator": "equals",
+      "value": false,
+      "recommendation": "Treat security status as unknown. Do not interpret missing information as a clean security result."
+    }
+  ]
+}
